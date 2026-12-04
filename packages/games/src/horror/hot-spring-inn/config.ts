@@ -104,7 +104,7 @@ export const config: HorrorConfig = {
         {
           type: "end" as const,
           title: "貸切の湯",
-          text: "翌朝、女将は貸切の湯の札に、あなたの名前を見つけた。\\\\n予約の時刻は、昨夜だった。",
+          text: "翌朝、女将は貸切の湯の札に、あなたの名前を見つけた。\n予約の時刻は、昨夜だった。",
         },
       ],
     })),
