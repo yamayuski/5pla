@@ -104,7 +104,7 @@ export const config: HorrorConfig = {
         {
           type: "end" as const,
           title: "蝋人形の間",
-          text: "翌朝、館長は台帳に載っていない人形を一体見つけた。\\\\n顔は、あなたに似ていた。",
+          text: "翌朝、館長は台帳に載っていない人形を一体見つけた。\n顔は、あなたに似ていた。",
         },
       ],
     })),
