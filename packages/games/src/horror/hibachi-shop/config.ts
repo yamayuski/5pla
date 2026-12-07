@@ -104,7 +104,7 @@ export const config: HorrorConfig = {
         {
           type: "end" as const,
           title: "火鉢屋の夜",
-          text: "翌朝、主人は仕入帳に、あなたの名前を見つけた。\\\n灰の欄は、「あなたの分」だった。",
+          text: "翌朝、主人は仕入帳に、あなたの名前を見つけた。\n灰の欄は、「あなたの分」だった。",
         },
       ],
     })),
