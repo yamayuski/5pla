@@ -7,7 +7,6 @@ import type { BuildLevel } from "@5pla/horror-kit/game";
  */
 export const buildLevel: BuildLevel = (b: LevelBuilder) => {
   const road = b.mat("#3a3c40");
-  const hedge = b.mat("#243a28");
   const wallM = b.mat("#8a8470");
   const sky = b.mat("#06080e");
   const doorM = b.mat("#6a4a30");
