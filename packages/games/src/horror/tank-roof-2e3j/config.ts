@@ -24,7 +24,7 @@ export const config: HorrorConfig = {
       id: "intro",
       when: { type: "time", at: 1 },
       actions: [
-        { type: "sound", sound: "wind", at: "player", volume: 0.3 },
+        { type: "sound", sound: "rumble", at: "player", volume: 0.3 },
         { type: "subtitle", text: "管理会社の依頼で、屋上の貯水槽の水位を見に来た。", duration: 5 },
         { type: "objective", text: "貯水槽の点検蓋を開ける" },
       ],
