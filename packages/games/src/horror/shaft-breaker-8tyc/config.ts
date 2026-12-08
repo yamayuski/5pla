@@ -24,7 +24,7 @@ export const config: HorrorConfig = {
       id: "intro",
       when: { type: "time", at: 1 },
       actions: [
-        { type: "sound", sound: "hum", at: "player", volume: 0.3 },
+        { type: "sound", sound: "buzz", at: "player", volume: 0.3 },
         { type: "subtitle", text: "停電したビルの機械室。ブレーカーを入れ直す当番だった。", duration: 5 },
         { type: "objective", text: "ブレーカー1を入れる" },
       ],
@@ -34,7 +34,7 @@ export const config: HorrorConfig = {
       when: { type: "interact", target: "br-1", label: "ブレーカー1を入れる", maxDistance: 3 },
       requires: ["intro"],
       actions: [
-        { type: "sound", sound: "click", at: { node: "br-1" }, volume: 0.7 },
+        { type: "sound", sound: "knock", at: { node: "br-1" }, volume: 0.7 },
         { type: "flicker", duration: 0.4 },
         { type: "subtitle", text: "階数表示が B2 から B1 へ。上がってくる？ 誰も乗っていないはずなのに。", duration: 5 },
         { type: "objective", text: "ブレーカー2を入れる" },
@@ -46,7 +46,7 @@ export const config: HorrorConfig = {
       when: { type: "interact", target: "br-2", label: "ブレーカー2を入れる", maxDistance: 3 },
       requires: ["b1"],
       actions: [
-        { type: "sound", sound: "click", at: { node: "br-2" }, volume: 0.7 },
+        { type: "sound", sound: "knock", at: { node: "br-2" }, volume: 0.7 },
         { type: "flicker", duration: 0.5 },
         { type: "subtitle", text: "表示が 1 を越えて 4、7、13…と進んでいく。このビルは五階建てだ。", duration: 5 },
         { type: "objective", text: "ブレーカー3を入れる" },
@@ -58,7 +58,7 @@ export const config: HorrorConfig = {
       when: { type: "interact", target: "br-3", label: "ブレーカー3を入れる", maxDistance: 3 },
       requires: ["b2"],
       actions: [
-        { type: "sound", sound: "click", at: { node: "br-3" }, volume: 0.7 },
+        { type: "sound", sound: "knock", at: { node: "br-3" }, volume: 0.7 },
         { type: "door", door: "exit-door", state: "lock" },
         { type: "sound", sound: "slam", at: { node: "exit-door" }, volume: 0.8 },
         { type: "shake", intensity: 0.03, duration: 1.5 },
@@ -74,7 +74,7 @@ export const config: HorrorConfig = {
       when: { type: "time", at: 120 },
       unless: ["b3"],
       actions: [
-        { type: "sound", sound: "pipe", at: { node: "pipe" }, volume: 0.6 },
+        { type: "sound", sound: "rattle", at: { node: "pipe" }, volume: 0.6 },
         { type: "subtitle", text: "昇降路の中から、ワイヤーを叩く規則正しい音。", duration: 5 },
       ],
     },
