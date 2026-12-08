@@ -19,16 +19,15 @@ export const buildLevel: BuildLevel = (b: LevelBuilder) => {
   b.box("chair", [0.5, 0.5, 0.5], [0, 0.25, 6.6], b.mat("#222"));
   b.box("bed", [1.2, 0.5, 2.2], [1.8, 0.25, 2.2], b.mat("#8a6a8a"));
   b.box("ringlight", [0.5, 0.5, 0.05], [0.9, 1.5, 7.3], b.mat("#fff8e0", { emissive: "#fff0c0" }), { collide: false });
-  const cm = (n: string, a: string, bgc = "#101820") => {
-    const s = b.sign(n, ["同接 " + a.split("|")[0], a.split("|")[1], a.split("|")[2]], [1.3, 0.7], [0, 1.4, 7.05], 0, { bg: bgc, fg: "#8fe0ff", glow: 0.7 });
+  const cm = (n: string, cnt: string, l1: string, l2: string, bgc = "#101820") => {
+    const s = b.sign(n, ["同接 " + cnt, l1, l2], [1.3, 0.7], [0, 1.4, 7.05], 0, { bg: bgc, fg: "#8fe0ff", glow: 0.7 });
     s.setEnabled(false);
     return s;
   };
-  const c0 = b.sign("c-0", ["同接 3", "こんばんは〜", "今日も部屋のんびり配信"], [1.3, 0.7], [0, 1.4, 7.05], 0, { bg: "#101820", fg: "#8fe0ff", glow: 0.7 });
-  const c1 = cm("c-1", "41|ねえ、後ろのドア開いてない？|押し入れ、さっきより開いてる");
-  const c2 = cm("c-2", "230|閉めて閉めて|カメラに映ってる 映ってる");
-  const c3 = cm("c-3", "1|　|（視聴者 1 名：あなた）", "#200808");
-  void c0;
+  b.sign("c-0", ["同接 3", "こんばんは〜", "今日も部屋のんびり配信"], [1.3, 0.7], [0, 1.4, 7.05], 0, { bg: "#101820", fg: "#8fe0ff", glow: 0.7 });
+  cm("c-1", "41", "ねえ、後ろのドア開いてない？", "押し入れ、さっきより開いてる");
+  cm("c-2", "230", "閉めて閉めて", "カメラに映ってる 映ってる");
+  cm("c-3", "1", "　", "（視聴者 1 名：あなた）", "#200808");
   b.lamp("room", [0, 2.3, 4], "#ffeccc", 0.55, 9, true);
   b.lamp("pc", [0, 1.4, 6.9], "#80c8ff", 0.5, 6, false);
   b.lamp("closet", [-3.1, 2.1, 3], "#ffd090", 0.3, 3, false).light.setEnabled(false);
