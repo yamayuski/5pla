@@ -3,7 +3,9 @@
   "compilerOptions": {
     "types": ["vite/client"],
     "noEmit": false,
+    "rootDir": "src",
     "outDir": "dist"
   },
-  "include": ["src"]
+  "include": ["src"],
+  "exclude": ["src/**/*.test.ts"]
 }
