@@ -10,6 +10,7 @@ export const buildLevel: BuildLevel = (b: LevelBuilder) => {
   const wall = b.mat("#6a6458");
   const ceil = b.mat("#4a443a");
   const junk = [b.mat("#8a7a5a"), b.mat("#5a6a6a"), b.mat("#7a4a3a"), b.mat("#4a4a52"), b.mat("#9a9078")];
+  const jk = (i: number) => junk[i % junk.length] ?? floor;
   b.room("house", [0, 0, 11], 6, 22, 2.6, { floor, wall, ceiling: ceil }, []);
   // 左右の荷物の壁（蛇行する獣道）
   const blocks: Array<[number, number, number, number]> = [
@@ -18,13 +19,13 @@ export const buildLevel: BuildLevel = (b: LevelBuilder) => {
   ];
   blocks.forEach(([x, z, w, d], i) => {
     for (let k = 0; k < 4; k++) {
-      b.box(`junk-${i}-${k}`, [w * (0.7 + 0.1 * k), 0.7 + k * 0.5, d * (0.8 - 0.1 * k)], [x + (k % 2 ? 0.1 : -0.1), (0.7 + k * 0.5) / 2 + k * 0.1, z], junk[(i + k) % 5]);
+      b.box(`junk-${i}-${k}`, [w * (0.7 + 0.1 * k), 0.7 + k * 0.5, d * (0.8 - 0.1 * k)], [x + (k % 2 ? 0.1 : -0.1), (0.7 + k * 0.5) / 2 + k * 0.1, z], jk(i + k));
     }
   });
   for (let i = 1; i <= 3; i++) {
     const z = 3.2 + i * 5.2;
     const x = i % 2 ? 0.9 : -0.9;
-    b.box(`pile${i}`, [1.0, 0.9, 0.8], [x, 0.45, z], junk[i], { collide: true });
+    b.box(`pile${i}`, [1.0, 0.9, 0.8], [x, 0.45, z], jk(i), { collide: true });
     b.sign(`pile${i}-hint`, ["掘る"], [0.3, 0.1], [x, 1.0, z - 0.42], 0, { bg: "#202020", fg: "#a0a0a0" });
   }
   b.box("altar", [1.8, 1.0, 0.7], [0, 0.5, 21.5], b.mat("#2a1c14"));
