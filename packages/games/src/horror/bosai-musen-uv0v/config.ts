@@ -43,7 +43,7 @@ export const config: HorrorConfig = {
       when: { type: "interact", target: "box", label: "操作箱を調べる", maxDistance: 3 },
       requires: ["intro"],
       actions: [
-        { type: "sound", sound: "click", at: { node: "box" }, volume: 0.6 },
+        { type: "sound", sound: "knock", at: { node: "box" }, volume: 0.6 },
         { type: "subtitle", text: "電源が入っていない。配線は、切れたまま。", duration: 5 },
         { type: "objective", text: "チャイムの出所を探す" },
       ],
