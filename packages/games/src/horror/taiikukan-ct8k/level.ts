@@ -16,8 +16,8 @@ export const buildLevel: BuildLevel = (b: LevelBuilder) => {
   b.box("hoop-n", [1.6, 1.0, 0.1], [0, 3.2, 23.8], b.mat("#e0e0e0"), { collide: false });
   b.box("hoop-s", [1.6, 1.0, 0.1], [0, 3.2, 0.2], b.mat("#e0e0e0"), { collide: false });
   for (let i = 1; i <= 4; i++) {
-    const x = [-3.5, 4, -1, 5][i - 1];
-    const z = [5, 9, 14, 18][i - 1];
+    const x = [-3.5, 4, -1, 5][i - 1] ?? 0;
+    const z = [5, 9, 14, 18][i - 1] ?? 0;
     b.cylinder(`ball${i}`, 0.24, 0.24, [x, 0.12, z], b.mat("#c86020"), { collide: false });
     b.sign(`ballsign${i}`, ["ボール"], [0.4, 0.14], [x, 0.7, z], 0, { bg: "#202020", fg: "#d0a060", glow: 0.35 });
   }
