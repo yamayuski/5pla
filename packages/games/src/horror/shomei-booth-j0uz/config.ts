@@ -24,7 +24,7 @@ export const config: HorrorConfig = {
       id: "intro",
       when: { type: "time", at: 1 },
       actions: [
-        { type: "sound", sound: "hum", at: "player", volume: 0.3 },
+        { type: "sound", sound: "buzz", at: "player", volume: 0.3 },
         { type: "subtitle", text: "改札前の地下通路。故障中の貼り紙のある写真機が、勝手に光った。", duration: 5 },
         { type: "objective", text: "写真機を調べる" },
       ],
@@ -34,7 +34,7 @@ export const config: HorrorConfig = {
       when: { type: "interact", target: "booth", label: "一枚目を撮る", maxDistance: 3 },
       requires: ["intro"],
       actions: [
-        { type: "sound", sound: "click", at: { node: "booth" }, volume: 0.7 },
+        { type: "sound", sound: "knock", at: { node: "booth" }, volume: 0.7 },
         { type: "flicker", duration: 0.4 },
         { type: "subtitle", text: "フラッシュ。写真が出てきた。背景のカーテンは、閉じている。", duration: 5 },
         { type: "objective", text: "排出口を確認する" },
@@ -46,7 +46,7 @@ export const config: HorrorConfig = {
       when: { type: "interact", target: "slot", label: "写真を取る", maxDistance: 3 },
       requires: ["shot1"],
       actions: [
-        { type: "sound", sound: "click", at: { node: "slot" }, volume: 0.6 },
+        { type: "sound", sound: "knock", at: { node: "slot" }, volume: 0.6 },
         { type: "subtitle", text: "二枚目の写真。カーテンが、指一本ぶん開いている。撮った覚えはない。", duration: 5 },
         { type: "heartbeat", bpm: 84 },
         { type: "flicker", duration: 0.5 },
@@ -57,7 +57,7 @@ export const config: HorrorConfig = {
       when: { type: "time", at: 110 },
       requires: ["shot2"],
       actions: [
-        { type: "sound", sound: "click", at: { node: "booth" }, volume: 0.8 },
+        { type: "sound", sound: "knock", at: { node: "booth" }, volume: 0.8 },
         { type: "flicker", duration: 0.5 },
         { type: "subtitle", text: "また、フラッシュ。三枚目はカーテンが半分開いて、中に、何か立っている。", duration: 5 },
         { type: "heartbeat", bpm: 95 },
@@ -68,7 +68,7 @@ export const config: HorrorConfig = {
       when: { type: "time", at: 100 },
       unless: ["shot2"],
       actions: [
-        { type: "sound", sound: "hum", at: { node: "booth" }, volume: 0.6 },
+        { type: "sound", sound: "buzz", at: { node: "booth" }, volume: 0.6 },
         { type: "subtitle", text: "誰も触っていないのに、写真機が唸りはじめた。", duration: 5 },
       ],
     },
