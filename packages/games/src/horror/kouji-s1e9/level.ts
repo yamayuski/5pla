@@ -8,7 +8,6 @@ import type { BuildLevel } from "@5pla/horror-kit/game";
 export const buildLevel: BuildLevel = (b: LevelBuilder) => {
   const road = b.mat("#2a2a2c");
   const fence = b.mat("#d86a10");
-  const white = b.mat("#e8e8e0");
   const dirt = b.mat("#3a2e24");
   b.box("road", [8, 0.1, 40], [0, -0.05, 18], road);
   b.box("hole", [3.2, 0.02, 4], [-1.6, 0.01, 18], dirt, { collide: false });
