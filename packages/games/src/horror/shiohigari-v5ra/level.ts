@@ -20,11 +20,11 @@ export const buildLevel: BuildLevel = (b: LevelBuilder) => {
   b.lamp("shore", [0, 3, 2], "#ffe0b0", 0.6, 10, true);
   b.lamp("far", [0, 2.5, 32], "#a0c0ff", 0.5, 10, true).light.setEnabled(false);
   const st = { skin: "#98a09e", cloth: "#202830", hair: "#050505", eyes: "#000000", height: 1.0 };
-  [[-5, 14], [4, 18], [-2, 24], [6, 28], [0, 33]].forEach(([x, z], i) => {
+  ([[-5, 14], [4, 18], [-2, 24], [6, 28], [0, 33]] as Array<[number, number]>).forEach(([x, z], i) => {
     const f = b.figure(`w${i + 1}`, [x, 0, z], st, false);
     f.rotation.y = Math.PI * (x > 0 ? 1.2 : 0.8);
   });
   const g = b.figure("big", [0, 0, 32.5], { ...st, height: 1.35, longHair: true }, false);
   g.rotation.y = Math.PI;
-  return { custom: { raise: (_g, _dt) => { tide.position.y = Math.min(tide.position.y + 0.3, 0.05); } } };
+  return { custom: { raise: () => { tide.position.y = Math.min(tide.position.y + 0.3, 0.05); } } };
 };
