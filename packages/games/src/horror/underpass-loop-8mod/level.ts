@@ -26,7 +26,7 @@ export const buildLevel: BuildLevel = (b: LevelBuilder) => {
   posterB.setEnabled(false);
   posterC.setEnabled(false);
   for (let i = 0; i < 5; i++) {
-    b.sign(`ad-${i}`, ["広告", ["ホテル", "居酒屋", "塾", "不動産", "保険"][i]], [0.7, 0.5], [1.46, 1.5, 6 + i * 6], -Math.PI / 2, { bg: "#d0d8e0", fg: "#202830", glow: 0.1 });
+    b.sign(`ad-${i}`, ["広告", (["ホテル", "居酒屋", "塾", "不動産", "保険"][i] ?? "広告")], [0.7, 0.5], [1.46, 1.5, 6 + i * 6], -Math.PI / 2, { bg: "#d0d8e0", fg: "#202830", glow: 0.1 });
   }
   const walker = b.figure(
     "walker",
@@ -35,7 +35,7 @@ export const buildLevel: BuildLevel = (b: LevelBuilder) => {
     false,
   );
   walker.rotation.y = Math.PI;
-  const chaser = b.figure(
+  b.figure(
     "chaser",
     [0, 0, 0.9],
     { skin: "#c8ccc4", cloth: "#d8d0c0", hair: "#060606", eyes: "#000000", longHair: true, height: 1.0 },
