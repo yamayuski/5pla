@@ -15,7 +15,7 @@ export const buildLevel: BuildLevel = (b: LevelBuilder) => {
     b.box(`desk-${r}-${c}`, [1.0, 0.75, 0.55], [-4 + c * 2, 0.38, 3 + r * 2.4], desk, { collide: c !== 2 || r !== 0 });
   }
   b.box("dais", [4, 0.2, 2], [0, 0.1, 18.2], b.mat("#6a5a3a"));
-  const tm = (n: string, lines: string[], on: boolean) => { const s = b.sign(n, lines, [3.4, 1.2], [0, 2.1, 19.9], Math.PI * 0, { bg: "#18382a", fg: "#f0f0e0", glow: 0.35 }); s.setEnabled(on); };
+  const tm = (n: string, lines: string[], on: boolean) => { const s = b.sign(n, lines, [3.4, 1.2], [0, 2.1, 19.9], 0, { bg: "#18382a", fg: "#f0f0e0", glow: 0.35 }); s.setEnabled(on); };
   tm("tm0", ["試験時間　残り 40 分", "私語・退室　禁止"], true);
   tm("tm1", ["試験時間　残り 12 分", "筆記用具を置いてはいけません"], false);
   tm("tm2", ["試験時間　残り 3 分", "全員　こちらを見てください"], false);

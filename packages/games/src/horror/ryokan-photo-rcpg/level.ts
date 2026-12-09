@@ -36,11 +36,10 @@ export const buildLevel: BuildLevel = (b: LevelBuilder) => {
 
   let fl = 0;
   return {
-    update: (g, dt) => {
+    update: (_g, dt) => {
       if (fl > 0) {
         fl = Math.max(0, fl - dt);
       }
-      void g;
     },
     custom: {
       flash: (g) => {

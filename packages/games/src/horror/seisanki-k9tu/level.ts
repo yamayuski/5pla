@@ -16,7 +16,7 @@ export const buildLevel: BuildLevel = (b: LevelBuilder) => {
     const x = -5 + i * 2.5;
     b.box(`slot-${i}`, [0.08, 0.02, 4.5], [x - 1.25, 0.01, 17], line, { collide: false });
     b.box(`stop-${i}`, [1.6, 0.14, 0.2], [x, 0.07, 19.2], b.mat("#c8c820"), { collide: false });
-    b.sign(`no${i + 1}`, [`${i + 1}`], [0.3, 0.3], [x, 0.7, 19.4], Math.PI * 0, { bg: "#f0f0e0", fg: "#222", glow: 0.45 });
+    b.sign(`no${i + 1}`, [`${i + 1}`], [0.3, 0.3], [x, 0.7, 19.4], 0, { bg: "#f0f0e0", fg: "#222", glow: 0.45 });
   }
   [1, 3].forEach((i) => {
     const x = -5 + i * 2.5;
@@ -29,7 +29,7 @@ export const buildLevel: BuildLevel = (b: LevelBuilder) => {
   fee("fee1", ["駐車日数 ３日", "２,４００円"], "#ffd060", false);
   fee("fee2", ["駐車日数 ４０日", "３２,０００円"], "#ff9040", false);
   fee("fee3", ["駐車日数 ―――", "お支払いは、あなた"], "#ff3030", false);
-  b.sign("pay", ["精算する"], [0.4, 0.15], [3.8, 0.95, 2.74], Math.PI * 0, { bg: "#204030", fg: "#c0ffd0", glow: 0.5 });
+  b.sign("pay", ["精算する"], [0.4, 0.15], [3.8, 0.95, 2.74], 0, { bg: "#204030", fg: "#c0ffd0", glow: 0.5 });
   b.sign("notice", ["コインパーキング", "24時間　最大料金なし"], [1.3, 0.5], [-3, 1.4, 0.4], Math.PI, { bg: "#d8e0d0", fg: "#223", glow: 0.25 });
   b.lamp("lot", [0, 3.5, 4], "#d8f0e0", 0.5, 12, true);
   b.lamp("lot", [0, 3.5, 14], "#d8f0e0", 0.45, 12, true);

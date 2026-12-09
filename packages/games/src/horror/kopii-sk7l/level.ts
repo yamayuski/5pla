@@ -34,7 +34,6 @@ export const buildLevel: BuildLevel = (b: LevelBuilder) => {
   const fig = { skin: "#b8b4ac", cloth: "#2a2a34", hair: "#060606", eyes: "#000000", height: 1.0 };
   const st = b.figure("staff", [-2.4, 0, 14.6], { ...fig }, false);
   st.rotation.y = Math.PI;
-  const sh = b.figure("shade", [-1.8, 0, 0.3], { ...fig, longHair: true }, false);
-  void sh;
+  b.figure("shade", [-1.8, 0, 0.3], { ...fig, longHair: true }, false);
   return {};
 };

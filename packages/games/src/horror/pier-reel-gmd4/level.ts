@@ -66,7 +66,6 @@ export const buildLevel: BuildLevel = (b: LevelBuilder) => {
       } else {
         rod.rotation.x = 0;
       }
-      void tagB;
     },
     custom: {
       lineTug: (g) => {

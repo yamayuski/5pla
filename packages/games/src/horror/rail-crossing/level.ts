@@ -96,15 +96,14 @@ export const buildLevel: BuildLevel = (b: LevelBuilder) => {
   let t = -1;
   let dir = 1;
   return {
-    update: (g, dt) => {
+    update: (_g, dt) => {
       if (t >= 0) {
         t = Math.min(1, t + dt * 0.35);
       }
       const k = t < 0 ? 0 : dir > 0 ? t : 1 - t;
       const angle = (1 - k) * 1.4;
-      arms[0].rotation.z = angle;
-      arms[1].rotation.z = -angle;
-      void g;
+      arms[0]!.rotation.z = angle;
+      arms[1]!.rotation.z = -angle;
     },
     custom: {
       gateDown: () => {

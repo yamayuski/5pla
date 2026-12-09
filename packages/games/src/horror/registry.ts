@@ -1,4 +1,5 @@
 import type { AbstractEngine } from "@babylonjs/core/Engines/abstractEngine";
+import type { HorrorConfig } from "@5pla/horror-kit/types";
 
 /**
  * ホラー候補の起動口。apps/web から `?horror=<slug>` で呼ばれる。
@@ -16,10 +17,36 @@ interface HorrorModule {
 	): Promise<HorrorHandle>;
 }
 
+interface HorrorConfigModule {
+	config: HorrorConfig;
+}
+
+export interface HorrorEntry {
+	slug: string;
+	title: string;
+}
+
 const modules = import.meta.glob<HorrorModule>("./*/index.ts");
+const configs = import.meta.glob<HorrorConfigModule>("./*/config.ts");
 
 export function listHorrorSlugs(): string[] {
 	return Object.keys(modules).map((k) => k.split("/")[1] ?? k);
+}
+
+export async function listHorrorEntries(): Promise<HorrorEntry[]> {
+	const entries = await Promise.all(
+		listHorrorSlugs().map(async (slug): Promise<HorrorEntry> => {
+			const load = configs[`./${slug}/config.ts`];
+			if (!load) {
+				return { slug, title: slug };
+			}
+			const mod = await load();
+			return { slug, title: mod.config.title };
+		}),
+	);
+
+	return entries
+		.sort((a, b) => a.slug.localeCompare(b.slug, "en"));
 }
 
 export async function startHorror(

@@ -19,7 +19,7 @@ export const buildLevel: BuildLevel = (b: LevelBuilder) => {
     const z = i < 4 ? 2.5 + i * 2.4 : 3.7 + (i - 4) * 2.4;
     b.box(`cot${i + 1}`, [0.9, 0.7, 0.6], [x, 0.35, z], cotM);
     b.box(`blanket${i + 1}`, [0.7, 0.12, 0.4], [x, 0.74, z], b.mat("#f0d8d8"), { collide: false });
-    const tag = b.sign(`tag${i + 1}`, [i === 6 ? "　" : `Baby ${i + 1}`, i === 6 ? "（なし）" : "No." + (100 + i)], [0.35, 0.2], [x - col * 0.0, 1.1, z + 0.31], 0, { bg: "#f8f0f0", fg: "#222", glow: 0.3 });
+    const tag = b.sign(`tag${i + 1}`, [i === 6 ? "　" : `Baby ${i + 1}`, i === 6 ? "（なし）" : "No." + (100 + i)], [0.35, 0.2], [x, 1.1, z + 0.31], 0, { bg: "#f8f0f0", fg: "#222", glow: 0.3 });
     if (i === 6) tag.setEnabled(false);
   }
   b.sign("ledger", ["新生児 台帳", "本日 六名"], [0.7, 0.4], [-3.4, 1.5, 6], Math.PI / 2 * 1, { bg: "#f0f0e8", fg: "#222", glow: 0.15 });

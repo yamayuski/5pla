@@ -48,7 +48,6 @@ export const buildLevel: BuildLevel = (b: LevelBuilder) => {
 
   const rider = b.figure("rider", [0, 0.5, 11.5], { skin: "#b8bcb8", cloth: "#202830", hair: "#050505", eyes: "#000000", longHair: true }, false);
   rider.rotation.y = Math.PI;
-  const behind = b.figure("behind", [0, 0, 1.2], { skin: "#c0c4c0", cloth: "#d8e0e8", hair: "#050505", eyes: "#000000", longHair: true }, false);
 
   b.lamp("hall", [0, 3.0, 3], "#e0f0d0", 0.5, 8, true);
   b.lamp("hall", [0, 3.0, 7], "#e0f0d0", 0.5, 8, true);
@@ -56,13 +55,12 @@ export const buildLevel: BuildLevel = (b: LevelBuilder) => {
 
   let sw = -1;
   return {
-    update: (g, dt) => {
+    update: (_g, dt) => {
       if (sw >= 0) {
         sw += dt;
         lampBox.rotation.z = Math.sin(sw * 9) * Math.max(0, 0.6 - sw * 0.15);
         if (sw > 4) sw = -1;
       }
-      void g;
     },
     custom: {
       lampSwing: (g) => {

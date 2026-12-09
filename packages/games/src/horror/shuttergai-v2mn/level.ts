@@ -18,8 +18,7 @@ export const buildLevel: BuildLevel = (b: LevelBuilder) => {
     const z = 5 + i * 5.5;
     const side = i % 2 ? 1 : -1;
     b.box(`shutter-${i + 1}`, [0.1, 2.6, 3.0], [side * 2.4, 1.3, z], shut, { collide: false });
-    const s = b.sign(`sh${i + 1}`, ["閉店", "ありがとうございました"], [0.7, 0.3], [side * 2.33, 1.5, z], side > 0 ? -Math.PI / 2 : Math.PI / 2, { bg: "#e8e0c8", fg: "#331", glow: 0.35 });
-    void s;
+    b.sign(`sh${i + 1}`, ["閉店", "ありがとうございました"], [0.7, 0.3], [side * 2.33, 1.5, z], side > 0 ? -Math.PI / 2 : Math.PI / 2, { bg: "#e8e0c8", fg: "#331", glow: 0.35 });
   }
   [[8, 1], [24, -1], [38, 1]].forEach(([z, side], i) => {
     b.sign(`poster${i + 1}`, [["尋ね人", "昨日の夕方から", "この先　行き止まり"][i] ?? "", ["（あなたの写真）", "探しています", "戻れません"][i] ?? ""], [0.6, 0.8], [(side ?? 1) * 2.3, 1.5, (z ?? 0) + 1.2], (side ?? 1) > 0 ? -Math.PI / 2 : Math.PI / 2, { bg: "#f4f0e0", fg: "#a01010", glow: 0.35 });

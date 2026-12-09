@@ -202,8 +202,7 @@ export const buildLevel: BuildLevel = (b: LevelBuilder) => {
 
   let sweep = false;
   return {
-    update: (g, dt) => {
-      void dt;
+    update: (g, _dt) => {
       if (!sweep) {
         return;
       }

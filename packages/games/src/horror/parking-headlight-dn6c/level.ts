@@ -14,7 +14,6 @@ export const buildLevel: BuildLevel = (b: LevelBuilder) => {
   const carA = b.mat("#303844", { specular: 0.5 });
   const carB = b.mat("#6a2a2a", { specular: 0.5 });
   const lampMat = b.mat("#fff8c0", { emissive: "#fff0a0" });
-
   b.room("deck", [0, 0, 15], 16, 30, 2.4, { floor: concrete, wall: concrete, ceiling: ceil }, ["n"]);
   b.wallWithGap("exit", "x", [0, 0, 30], 16, 2.4, [0, 4, 2.2], concrete);
   b.door("shutter", [-2, 0, 30], 4, 2.2, 0, b.mat("#6a6e72", { specular: 0.4 }), { open: true, interactive: false });
@@ -41,7 +40,6 @@ export const buildLevel: BuildLevel = (b: LevelBuilder) => {
   b.lamp("d1", [0, 2.3, 21], "#fff4d8", 0.7, 9, true);
   b.lamp("d2", [0, 2.3, 13], "#fff4d8", 0.7, 9, true);
   b.lamp("d3", [0, 2.3, 5], "#fff4d8", 0.7, 9, true);
-  void lampMat;
 
   const phantom = new TransformNode("phantom", b.scene);
   phantom.position.set(3.5, 0, 1.5);

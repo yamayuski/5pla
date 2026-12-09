@@ -35,7 +35,6 @@ export const buildLevel: BuildLevel = (b: LevelBuilder) => {
   mk("f1", -5, 16);
   mk("f2", 4, 20);
   mk("f3", 0, 23);
-  const u = b.figure("under", [0, 0, 5.0], { ...fig, longHair: true, height: 0.5 }, false);
-  void u;
+  b.figure("under", [0, 0, 5.0], { ...fig, longHair: true, height: 0.5 }, false);
   return {};
 };

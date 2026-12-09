@@ -41,13 +41,12 @@ export const buildLevel: BuildLevel = (b: LevelBuilder) => {
   oni.rotation.y = Math.PI;
   let open = 0;
   return {
-    update: (g, dt) => {
+    update: (_g, dt) => {
       if (open > 0) {
         open = Math.min(open + dt, 3);
         lid.rotation.x = -Math.min(1.3, open * 0.8);
         lid.position.y = 0.64 + Math.min(0.25, open * 0.1);
       }
-      void g;
     },
     custom: {
       openChest: (g) => {

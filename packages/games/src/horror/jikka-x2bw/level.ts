@@ -27,7 +27,7 @@ export const buildLevel: BuildLevel = (b: LevelBuilder) => {
   b.lamp("wc", [0, 2.2, 14.8], "#ffffff", 0.9, 4, true).light.setEnabled(false);
   b.room("wcroom", [0, 0, 15.4], 2.2, 2.8, 2.4, { floor: b.mat("#a8b4b0"), wall: b.mat("#d8e0dc"), ceiling: ceil }, ["s"]);
   const st = { skin: "#aeb0a8", cloth: "#d8d4c8", hair: "#050505", eyes: "#000000", height: 0.95, longHair: true };
-  b.figure("peek", [0.7, 0, 6.5], st, false).rotation.y = Math.PI / 2 * 1 + Math.PI / 2 * 0;
+  b.figure("peek", [0.7, 0, 6.5], st, false).rotation.y = Math.PI / 2;
   b.figure("end", [0, 0, 15.8], { ...st, cloth: "#c82020", height: 1.05 }, false).rotation.y = Math.PI;
   return {};
 };

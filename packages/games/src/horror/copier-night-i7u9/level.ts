@@ -17,8 +17,7 @@ export const buildLevel: BuildLevel = (b: LevelBuilder) => {
   b.wallWithGap("north", "x", [0, 0, 20], 10, 2.8, [0, 1.2, 2.2], wall);
   b.room("cab", [0, 0, 21.3], 2, 2.6, 2.6, { floor: b.mat("#6a6a62"), wall: b.mat("#9a9a90"), ceiling: wall }, ["s"]);
   b.door("elev-door", [-0.6, 0, 20], 1.2, 2.2, 0, b.mat("#a8aaa8", { specular: 0.6 }), { locked: true, interactive: false });
-  const ind = b.sign("elev-ind", ["B2", "▲"], [0.5, 0.3], [0, 2.4, 19.9], Math.PI, { bg: "#080808", fg: "#ff6a20", glow: 0.9 });
-  void ind;
+  b.sign("elev-ind", ["B2", "▲"], [0.5, 0.3], [0, 2.4, 19.9], Math.PI, { bg: "#080808", fg: "#ff6a20", glow: 0.9 });
   for (const z of [4, 8, 12]) {
     for (const sx of [-1, 1]) {
       b.box(`desk-${sx}-${z}`, [1.6, 0.75, 1.0], [sx * 2.6, 0.38, z], desk);

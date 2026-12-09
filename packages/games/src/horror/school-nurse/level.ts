@@ -62,13 +62,12 @@ export const buildLevel: BuildLevel = (b: LevelBuilder) => {
 
   let sw = -1;
   return {
-    update: (g, dt) => {
+    update: (_g, dt) => {
       if (sw >= 0) {
         sw += dt;
         curtain.rotation.z = Math.sin(sw * 4) * Math.max(0, 0.15 - sw * 0.03);
         if (sw > 5) sw = -1;
       }
-      void g;
     },
     custom: {
       curtainSway: (g) => {

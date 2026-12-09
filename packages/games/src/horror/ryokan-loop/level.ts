@@ -110,7 +110,7 @@ export const buildLevel: BuildLevel = (b: LevelBuilder) => {
     b.box(
       `gap-${i}`,
       [0.05, 1.6, 0.06],
-      [x + side * 0.0, 1.0, z - 0.2],
+      [x, 1.0, z - 0.2],
       black,
       {
         collide: false,

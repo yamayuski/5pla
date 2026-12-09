@@ -70,7 +70,6 @@ export const buildLevel: BuildLevel = (b: LevelBuilder) => {
     { skin: "#c8ccd0", cloth: "#202830", hair: "#0a0a0a", eyes: "#000000", longHair: true },
     false,
   );
-  figW.rotation.y = Math.PI * 0 + Math.PI;
   figW.rotation.y = 0;
 
   const stop = b.box("stop-btn", [0.5, 0.5, 0.15], [0, 1.3, 15.8], red);

@@ -12,17 +12,12 @@ catalog:
   "@types/react-dom": ^19.1.2
   react: ^19.1.0
   react-dom: ^19.1.0
-  typescript: ~5.8.3
-  vite: npm:@voidzero-dev/vite-plus-core@1.4.0
-  vite-plus: 1.4.0
+  typescript: ^7.0.0
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.2000
+  vite-plus: 1.10.0
 
 onlyBuiltDependencies:
   - core-js-pure
   - esbuild
 overrides:
   vite@*: "catalog:"
-peerDependencyRules:
-  allowAny:
-    - vite
-  allowedVersions:
-    vite: "*"

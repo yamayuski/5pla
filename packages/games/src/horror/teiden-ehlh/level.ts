@@ -18,10 +18,9 @@ export const buildLevel: BuildLevel = (b: LevelBuilder) => {
   b.room("living", [-4.2, 0, 4], 6, 5, 2.5, { floor, wall, ceiling: ceil }, ["e"]);
   b.room("washitsu", [4.2, 0, 10], 6, 5, 2.5, { floor: tatami, wall, ceiling: ceil }, ["w"]);
   b.box("panel", [0.5, 0.7, 0.15], [0, 1.4, 13.9], b.mat("#6a6a68"), { collide: false });
-  const brk1 = b.sign("brk1", ["台所", "OFF"], [0.14, 0.2], [-0.15, 1.4, 13.8], 0, { bg: "#202020", fg: "#f0c040", glow: 0.3 });
-  const brk2 = b.sign("brk2", ["居間", "OFF"], [0.14, 0.2], [0, 1.4, 13.8], 0, { bg: "#202020", fg: "#f0c040", glow: 0.3 });
-  const brk3 = b.sign("brk3", ["和室", "OFF"], [0.14, 0.2], [0.15, 1.4, 13.8], 0, { bg: "#202020", fg: "#f0c040", glow: 0.3 });
-  void brk1; void brk2; void brk3;
+  b.sign("brk1", ["台所", "OFF"], [0.14, 0.2], [-0.15, 1.4, 13.8], 0, { bg: "#202020", fg: "#f0c040", glow: 0.3 });
+  b.sign("brk2", ["居間", "OFF"], [0.14, 0.2], [0, 1.4, 13.8], 0, { bg: "#202020", fg: "#f0c040", glow: 0.3 });
+  b.sign("brk3", ["和室", "OFF"], [0.14, 0.2], [0.15, 1.4, 13.8], 0, { bg: "#202020", fg: "#f0c040", glow: 0.3 });
   const on = (n: string, t: string) => b.sign(`${n}-on`, [t, "ON"], [0.14, 0.2], [n === "brk1" ? -0.15 : n === "brk2" ? 0 : 0.15, 1.4, 13.79], 0, { bg: "#103018", fg: "#80ff90", glow: 0.5 });
   on("brk1", "台所").setEnabled(false);
   on("brk2", "居間").setEnabled(false);

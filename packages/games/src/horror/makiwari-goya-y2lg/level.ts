@@ -31,7 +31,6 @@ export const buildLevel: BuildLevel = (b: LevelBuilder) => {
   const fig = { skin: "#a8a49c", cloth: "#4a3a2a", hair: "#060606", eyes: "#000000", height: 1.0 };
   const w = b.figure("woodcutter", [0, 0, 11.2], { ...fig }, false);
   w.rotation.y = Math.PI;
-  const h = b.figure("hand", [1.7, 0, 8.5], { ...fig, height: 0.6 }, false);
-  void h;
+  b.figure("hand", [1.7, 0, 8.5], { ...fig, height: 0.6 }, false);
   return {};
 };

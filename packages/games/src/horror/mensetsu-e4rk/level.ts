@@ -12,7 +12,7 @@ export const buildLevel: BuildLevel = (b: LevelBuilder) => {
   b.room("wait", [0, 0, 5], 6, 10, 2.7, { floor, wall, ceiling: ceil }, ["n"]);
   b.wallWithGap("inner", "x", [0, 0, 10], 6, 2.7, [0, 1.0, 2.1], wall);
   b.door("door-in", [-0.5, 0, 10], 1.0, 2.1, 0, b.mat("#4a4038"), { locked: true, interactive: false });
-  b.sign("door-sign", ["面接室", "お呼びするまでお待ちください"], [1.0, 0.35], [0, 2.3, 9.95], Math.PI * 0, { bg: "#202028", fg: "#e0e0f0", glow: 0.4 });
+  b.sign("door-sign", ["面接室", "お呼びするまでお待ちください"], [1.0, 0.35], [0, 2.3, 9.95], 0, { bg: "#202028", fg: "#e0e0f0", glow: 0.4 });
   for (let i = 0; i < 5; i++) b.box(`chair${i + 1}`, [0.5, 0.45, 0.5], [-2 + i * 1, 0.23, 3.0], b.mat("#38404a"));
   const bd = (n: string, lines: string[], on: boolean) => { const s = b.sign(n, lines, [1.4, 0.8], [0, 1.7, 0.15], Math.PI, { bg: "#101418", fg: "#ffd060", glow: 0.9 }); s.setEnabled(on); };
   bd("call0", ["ただいまの番号", "０４１"], true);

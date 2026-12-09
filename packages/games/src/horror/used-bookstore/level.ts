@@ -13,7 +13,6 @@ export const buildLevel: BuildLevel = (b: LevelBuilder) => {
   const ceil = b.mat("#5a4c3a");
   const glass = b.mat("#0a1018", { alpha: 0.4, specular: 0.8 });
   const wood = b.mat("#3a2616");
-  const dark = b.mat("#0a0a0a");
   const invisible = b.mat("#000000");
   const spines = [b.mat("#6a1a1a"), b.mat("#1a3a5a"), b.mat("#3a4a1a"), b.mat("#5a4a1a")];
 
@@ -35,7 +34,7 @@ export const buildLevel: BuildLevel = (b: LevelBuilder) => {
   for (const sx of [-1.7, 1.7]) {
     b.box(`shelf-${sx}`, [0.5, 2.4, 5], [sx, 1.2, 5.5], wood);
     for (let i = 0; i < 5; i++) {
-      const m = spines[i % spines.length];
+      const m = spines[i % spines.length]!;
       b.box(`books-${sx}-${i}`, [0.1, 0.3, 4.6], [sx + (sx < 0 ? 0.28 : -0.28), 0.5 + i * 0.45, 5.5], m, { collide: false }).isPickable = false;
     }
   }

@@ -43,7 +43,7 @@ export const buildLevel: BuildLevel = (b: LevelBuilder) => {
     [3, 2, 8.5],
   ] as const) {
     b.box(`rack-pole-${i}`, [1.6, 0.06, 0.06], [x, 1.5, z], steel);
-    b.box(`rack-clothes-${i}`, [1.5, 0.9, 0.3], [x, 1.0, z], cloth[i]);
+    b.box(`rack-clothes-${i}`, [1.5, 0.9, 0.3], [x, 1.0, z], cloth[i]!);
     b.box(`rack-foot-${i}`, [1.6, 0.05, 0.5], [x, 0.03, z], steel);
   }
   const hangers = b.box("hangers", [1.5, 0.3, 0.1], [2, 1.75, 4.5], steel, { collide: false });

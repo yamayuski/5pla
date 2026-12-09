@@ -9,8 +9,6 @@ export const buildLevel: BuildLevel = (b: LevelBuilder) => {
   const seat = b.mat("#7a3a2a");
   const glass = b.mat("#8aa0c0", { emissive: "#101828", alpha: 0.25 });
   const night = b.mat("#05060c", { emissive: "#05060c" });
-  const smear = b.mat("#d8d8e0", { emissive: "#707080" });
-
   b.room("gondola", [0, 0, 1.5], 3, 3, 2.4, { floor, wall, ceiling });
   b.box("seat-a", [1.6, 0.45, 0.6], [0, 0.23, 2.6], seat);
   b.box("seat-back", [1.6, 0.6, 0.1], [0, 0.75, 2.85], seat, {
@@ -46,7 +44,6 @@ export const buildLevel: BuildLevel = (b: LevelBuilder) => {
     fg: "#d8d8e0",
     glow: 0.8,
   }).setEnabled(false);
-  void smear;
   b.lamp("bulb", [0, 2.2, 1.5], "#ffd890", 0.5, 6, false);
   b.figure(
     "rider",

@@ -42,7 +42,6 @@ export const buildLevel: BuildLevel = (b: LevelBuilder) => {
   b.figure("agent", [0, 0, 12.8], { ...fig, cloth: "#20283a" }, false);
   const tenant = b.figure("tenant", [3.9, 0, 10.5], { ...fig, longHair: true, cloth: "#d8d4c8" }, false);
   tenant.rotation.y = -Math.PI / 2;
-  const lamp = b.lamp("hall", [0, 2.3, 7], "#fff0cc", 0.5, 7, true);
-  void lamp;
+  b.lamp("hall", [0, 2.3, 7], "#fff0cc", 0.5, 7, true);
   return {};
 };

@@ -46,9 +46,9 @@ export const buildLevel: BuildLevel = (b: LevelBuilder) => {
     [1, 2.4, 9],
     [2, -2.2, 11],
   ] as const) {
-    b.box(`ride-${i}`, [1, 0.7, 1.6], [x, 0.35, z], toy[i]);
+    b.box(`ride-${i}`, [1, 0.7, 1.6], [x, 0.35, z], toy[i]!);
   }
-  const ghostRide = b.box("ride-ghost", [0.6, 0.5, 0.8], [2.4, 1.05, 9], toy[0], { collide: false });
+  const ghostRide = b.box("ride-ghost", [0.6, 0.5, 0.8], [2.4, 1.05, 9], toy[0]!, { collide: false });
   ghostRide.isPickable = false;
   b.register("ride-ghost", ghostRide);
   ghostRide.setEnabled(false);

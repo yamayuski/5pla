@@ -21,8 +21,8 @@ export const buildLevel: BuildLevel = (b: LevelBuilder) => {
     b.box(`frame-${i + 1}`, [1.4, 1.6, 0.05], [x, 1.4, 3.6], b.mat("#202428"), { collide: false });
   }
   b.sign("floor", ["34F"], [0.5, 0.25], [-1.6, 2.4, 3.5], 0, { bg: "#101010", fg: "#ffa030", glow: 0.8 });
-  b.sign("squeegee", ["窓を拭く"], [0.5, 0.2], [0, 1.0, 3.12], Math.PI * 0, { bg: "#204030", fg: "#c0ffd0", glow: 0.6 });
-  b.sign("rope", ["ロープ　点検"], [0.5, 0.2], [1.62, 1.2, 1.5], -Math.PI / 2 + 0 + Math.PI, { bg: "#d8d8c0", fg: "#222", glow: 0.3 });
+  b.sign("squeegee", ["窓を拭く"], [0.5, 0.2], [0, 1.0, 3.12], 0, { bg: "#204030", fg: "#c0ffd0", glow: 0.6 });
+  b.sign("rope", ["ロープ　点検"], [0.5, 0.2], [1.62, 1.2, 1.5], Math.PI / 2, { bg: "#d8d8c0", fg: "#222", glow: 0.3 });
   b.box("sky", [80, 0.1, 60], [0, -40, 30], b.mat("#05080c"), { collide: false }).isPickable = false;
   b.lamp("lift", [0, 2.2, 1.5], "#ffe8c0", 0.4, 6, true);
   b.lamp("in", [0, 2.0, 5.2], "#fff4d8", 0.5, 8, true).light.setEnabled(false);

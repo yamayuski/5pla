@@ -5,11 +5,6 @@
   "type": "module",
   "scripts": {
     "build": "vp run -r build",
-    "dev": "vp run -r --parallel dev",
-    "lint": "vp lint",
-    "lint:fix": "vp lint --fix",
-    "fmt": "vp fmt",
-    "check": "vp check",
     "check-types": "vp run -r check-types",
     "test": "vp run -r test"
   },

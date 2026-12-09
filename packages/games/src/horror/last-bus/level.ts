@@ -61,13 +61,12 @@ export const buildLevel: BuildLevel = (b: LevelBuilder) => {
 
   let sw = -1;
   return {
-    update: (g, dt) => {
+    update: (_g, dt) => {
       if (sw >= 0) {
         sw += dt;
         lampBox.rotation.z = Math.sin(sw * 9) * Math.max(0, 0.6 - sw * 0.15);
         if (sw > 4) sw = -1;
       }
-      void g;
     },
     custom: {
       lampSwing: (g) => {

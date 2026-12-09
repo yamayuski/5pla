@@ -20,10 +20,8 @@ export const buildLevel: BuildLevel = (b: LevelBuilder) => {
   b.room("cab", [0, 0, -1.1], 2, 2.2, 2.4, { floor: cabFloor, wall: cabWall, ceiling: cabWall }, ["n"]);
   b.wallWithGap("cab-front", "x", [0, 0, 0], 2, 2.4, [0, 1.0, 2.1], cabWall);
   b.door("cab-door", [-0.5, 0, 0], 1.0, 2.1, 0, b.mat("#a8aaa8", { specular: 0.6 }), { interactive: false });
-  const panel = b.sign("panel", ["1　　4　　13　　B1", "◀▶　　　　　　　　▶◀"], [0.5, 0.5], [-0.93, 1.3, -0.5], -Math.PI / 2, { bg: "#1a1a1c", fg: "#ffb030", glow: 0.8 });
-  void panel;
-  const floorInd = b.sign("cab-ind", ["1"], [0.4, 0.3], [0, 2.1, -2.08], 0, { bg: "#080808", fg: "#ff6a20", glow: 0.9 });
-  void floorInd;
+  b.sign("panel", ["1　　4　　13　　B1", "◀▶　　　　　　　　▶◀"], [0.5, 0.5], [-0.93, 1.3, -0.5], -Math.PI / 2, { bg: "#1a1a1c", fg: "#ffb030", glow: 0.8 });
+  b.sign("cab-ind", ["1"], [0.4, 0.3], [0, 2.1, -2.08], 0, { bg: "#080808", fg: "#ff6a20", glow: 0.9 });
   b.lamp("cab", [0, 2.2, -1.1], "#ffe8c0", 0.55, 4.5, true);
 
   const hall = (p: string, grp: string, floor: typeof conc, wall: typeof conc, sign: string, signBg: string, lamp: string) => {

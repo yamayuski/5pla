@@ -28,7 +28,6 @@ export const buildLevel: BuildLevel = (b: LevelBuilder) => {
   const tile = b.mat("#b8c0bc");
   const roof = b.mat("#3b3b3d");
   const shadowMat = b.mat("#000000");
-  const frame = b.mat("#4a4a4c", { specular: 0.4 });
 
   // 地面・小道
   b.box("ground", [90, 0.2, 100], [0, -0.12, 10], grass, { collide: false });
@@ -85,14 +84,14 @@ export const buildLevel: BuildLevel = (b: LevelBuilder) => {
   flame.isPickable = false;
   const fire = b.lamp("fire", [0, 0.9, 0], "#ff8a3a", 1.0, 11, false);
   // 丸太のベンチ
-  for (const [x, z, r] of [
+  for (const [x, z] of [
     [-2.2, 0.5, 0],
     [2.0, -1.2, 0.4],
     [0.4, -2.4, 1.5],
   ] as const) {
     b.cylinder(`bench-${x}`, 1.4, 0.35, [x, 0.2, z], bark, {
       collide: false,
-    }).rotation.z = Math.PI / 2 + r * 0;
+    }).rotation.z = Math.PI / 2;
   }
 
   // 自分のテント（x=-8〜-5, z=0.5〜3.5, 入口は東）
@@ -271,7 +270,6 @@ export const buildLevel: BuildLevel = (b: LevelBuilder) => {
     height: 1.1,
     longHair: false,
   });
-  void frame;
 
   let t = 0;
   let fireLevel = 1.0;
