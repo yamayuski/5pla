@@ -17,7 +17,9 @@ window.addEventListener("load", async () => {
     engine.resize();
   });
   // ホラー候補: https://.../5pla/?horror=<slug> で直接起動する
-  const horrorSlug = new URLSearchParams(window.location.search).get("horror");
+  // slug がない通常の /5pla/ は候補一覧を表示する
+  const search = new URLSearchParams(window.location.search);
+  const horrorSlug = search.get("horror");
   if (horrorSlug) {
     const { startHorror } = await import("@5pla/games/horror/registry");
     const horror = await startHorror(engine, root, horrorSlug);
@@ -27,6 +29,11 @@ window.addEventListener("load", async () => {
       });
       return;
     }
+  }
+  if (!horrorSlug && !search.has("title")) {
+    const { showHorrorLauncher } = await import("@5pla/games/horror/launcher");
+    await showHorrorLauncher();
+    return;
   }
   const sceneManager = new SceneManager(engine);
   await sceneManager.startTitle();
