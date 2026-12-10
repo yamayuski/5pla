@@ -1,0 +1,181 @@
+import type { HorrorConfig } from "@5pla/horror-kit/types";
+
+/**
+ * 「時計修理工房の一時間」の演出データ。
+ * 作業台 bench3 → grand → claim → loupe の interact 連鎖、zone 発火の時計停止、人影 master / hand、出口 exit-door。
+ */
+const SCARES = ["scare-hit", "scare-timeout"];
+
+export const config: HorrorConfig = {
+  slug: "tokei-mawari-el3y",
+  title: "時計修理工房の一時間",
+  intro: [
+    "夜の時計工房。",
+    "無数の時計の、秒針の音。",
+  ],
+  spawn: { position: [0, 1.6, 0.9], lookAt: [0, 1.3, 6] },
+  fog: { color: [0.05, 0.04, 0.03], density: 0.02 },
+  ambient: { intensity: 0.2, color: [0.8, 0.85, 0.9] },
+  flashlight: { enabled: true, intensity: 0.9, angleDeg: 38, range: 14, color: [1, 0.96, 0.88] },
+  walkSpeed: 0.085,
+  droneLevel: 0.05,
+  triggers: [
+    {
+      id: "intro",
+      when: { type: "time", at: 1 },
+      actions: [
+        { type: "sound", sound: "breath", at: "player", volume: 0.3 },
+        { type: "subtitle", text: "深夜の工房。預かった時計を、一つずつ、直す。", duration: 5 },
+        { type: "objective", text: "作業台を見る" },
+      ],
+    },
+    {
+      id: "s0",
+      when: { type: "interact", target: "bench3", label: "作業台を見る", maxDistance: 3 },
+      requires: ["intro"],
+      actions: [
+        { type: "sound", sound: "rattle", at: { node: "bench3" }, volume: 0.6 },
+        { type: "subtitle", text: "分解中の時計の歯車に、髪の毛が、絡んでいる。長さが、あなたの髪と、同じ。", duration: 5 },
+        { type: "objective", text: "柱時計を見る" },
+        { type: "heartbeat", bpm: 76 },
+        { type: "flicker", duration: 0.4 },
+      ],
+    },
+    {
+      id: "s1",
+      when: { type: "interact", target: "grand", label: "柱時計を見る", maxDistance: 3 },
+      requires: ["s0"],
+      actions: [
+        { type: "sound", sound: "bell", at: { node: "grand" }, volume: 0.6 },
+        { type: "subtitle", text: "柱時計の針が、逆回り。一周ごとに、あなたの年齢が、一つ、減る気がする。", duration: 5 },
+        { type: "objective", text: "預かり棚を見る" },
+        { type: "heartbeat", bpm: 90 },
+        { type: "flicker", duration: 0.4 },
+      ],
+    },
+    {
+      id: "s2",
+      when: { type: "interact", target: "claim", label: "預かり棚を見る", maxDistance: 3 },
+      requires: ["s1"],
+      actions: [
+        { type: "sound", sound: "buzz", at: { node: "claim" }, volume: 0.6 },
+        { type: "subtitle", text: "預かり票の持ち主欄が、全て、あなた。受取期限は、今夜の、零時。", duration: 5 },
+        { type: "objective", text: "拡大鏡を見る" },
+        { type: "heartbeat", bpm: 100 },
+        { type: "flicker", duration: 0.4 },
+      ],
+    },
+    {
+      id: "s3",
+      when: { type: "interact", target: "loupe", label: "拡大鏡を見る", maxDistance: 3 },
+      requires: ["s2"],
+      actions: [
+        { type: "sound", sound: "whisper", at: { node: "loupe" }, volume: 0.6 },
+        { type: "subtitle", text: "拡大鏡の向こうの歯車に、人の顔が、びっしり。皆、こちらを、見上げている。", duration: 5 },
+        { type: "objective", text: "" },
+        { type: "heartbeat", bpm: 108 },
+        { type: "flicker", duration: 0.4 },
+      ],
+    },
+    {
+      id: "z1",
+      when: { type: "zone", center: [0, 0, 6], radius: 2.0 },
+      requires: ["s0"],
+      actions: [
+        { type: "sound", sound: "whisper", at: "behind", volume: 0.4 },
+        { type: "subtitle", text: "全ての時計が、一斉に、止まる。次の瞬間、秒針が、逆に、走り出す。", duration: 5 },
+        { type: "heartbeat", bpm: 104 },
+      ],
+    },
+    {
+      id: "a1",
+      when: { type: "time", at: 110 },
+      actions: [
+        { type: "visible", target: "master", visible: true },
+        { type: "sound", sound: "footsteps", at: "behind", volume: 0.4 },
+        { type: "subtitle", text: "作業台の向こうに、老いた修理工。ピンセットで、時計の中に、何かを、摘んでいる。", duration: 4 },
+        { type: "heartbeat", bpm: 98 },
+      ],
+    },
+    {
+      id: "a1-gone",
+      when: { type: "lookAway", target: "master", minAngleDeg: 70 },
+      requires: ["a1"],
+      actions: [
+        { type: "visible", target: "master", visible: false },
+        { type: "sound", sound: "whisper", at: "behind", volume: 0.4 },
+      ],
+    },
+    {
+      id: "b1",
+      when: { type: "time", at: 150 },
+      actions: [
+        { type: "visible", target: "hand", visible: true },
+        { type: "flicker", duration: 0.5 },
+        { type: "subtitle", text: "柱時計の振り子の影が、人の形に伸び、一歩ごとに、秒針の音で、近づく。", duration: 5 },
+        { type: "heartbeat", bpm: 108 },
+      ],
+    },
+    {
+      id: "b1-gone",
+      when: { type: "lookAway", target: "hand", minAngleDeg: 70 },
+      requires: ["b1"],
+      actions: [
+        { type: "visible", target: "hand", visible: false },
+        { type: "sound", sound: "thud", at: "behind", volume: 0.5 },
+      ],
+    },
+    {
+      id: "lock",
+      when: { type: "time", at: 172 },
+      actions: [
+        { type: "door", door: "exit-door", state: "lock" },
+        { type: "sound", sound: "slam", at: { node: "exit-door" }, volume: 0.8 },
+        { type: "shake", intensity: 0.05, duration: 1.5 },
+        { type: "lights", group: "clock", on: false },
+        { type: "drone", level: 0.3 },
+        { type: "heartbeat", bpm: 116 },
+        { type: "subtitle", text: "秒針の音が、工房を、満たす。", duration: 5 },
+        { type: "objective", text: "" },
+      ],
+    },
+    {
+      id: "lights",
+      when: { type: "after", trigger: "lock", delay: 3 },
+      actions: [
+        { type: "lights", group: "clock", on: true },
+        { type: "flicker", duration: 0.6 },
+        { type: "visible", target: "hand", visible: true },
+        { type: "move", target: "hand", to: [0.0, 0.0, 5.0], duration: 6 },
+      ],
+    },
+    {
+      id: "scare-hit",
+      when: { type: "look", target: "hand", maxAngleDeg: 20, maxDistance: 14 },
+      requiresAny: ["lock"],
+      unless: SCARES,
+      actions: [
+        { type: "jumpscare", figure: "hand" },
+      ],
+    },
+    {
+      id: "scare-timeout",
+      when: { type: "time", at: 325 },
+      unless: SCARES,
+      actions: [
+        { type: "jumpscare", figure: "hand" },
+      ],
+    },
+    ...SCARES.map((id) => ({
+      id: `end-${id}`,
+      when: { type: "after" as const, trigger: id, delay: 2.4 },
+      actions: [
+        {
+          type: "end" as const,
+          title: "時計修理工房の一時間",
+          text: "「修理完了　お引き取りください」\n翌朝、工房の預かり棚に、あなたの腕時計が、一つ。針は、昨夜の二時十七分で、止まっていた。",
+        },
+      ],
+    })),
+  ],
+};
