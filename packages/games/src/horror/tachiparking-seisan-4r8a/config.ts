@@ -1,0 +1,181 @@
+import type { HorrorConfig } from "@5pla/horror-kit/types";
+
+/**
+ * 「立体駐車場の精算機」の演出データ。
+ * 精算機 seisan9 → mon7 → gate3 → kagi4 の interact 連鎖、zone 発火のエンジン音、人影 unten / unten2、出口 exit-door。
+ */
+const SCARES = ["scare-hit", "scare-timeout"];
+
+export const config: HorrorConfig = {
+  slug: "tachiparking-seisan-4r8a",
+  title: "立体駐車場の精算機",
+  intro: [
+    "深夜の立体駐車場。",
+    "遠くで、スロープを降りるタイヤの音。",
+  ],
+  spawn: { position: [0, 1.6, 0.9], lookAt: [0, 1.3, 5] },
+  fog: { color: [0.05, 0.05, 0.04], density: 0.03 },
+  ambient: { intensity: 0.2, color: [0.8, 0.85, 0.9] },
+  flashlight: { enabled: true, intensity: 0.9, angleDeg: 38, range: 14, color: [1, 0.96, 0.88] },
+  walkSpeed: 0.085,
+  droneLevel: 0.05,
+  triggers: [
+    {
+      id: "intro",
+      when: { type: "time", at: 1 },
+      actions: [
+        { type: "sound", sound: "breath", at: "player", volume: 0.3 },
+        { type: "subtitle", text: "深夜の駐車場。最後の車を出庫する。", duration: 5 },
+        { type: "objective", text: "精算機を見る" },
+      ],
+    },
+    {
+      id: "s0",
+      when: { type: "interact", target: "seisan9", label: "精算機を見る", maxDistance: 3 },
+      requires: ["intro"],
+      actions: [
+        { type: "sound", sound: "buzz", at: { node: "seisan9" }, volume: 0.6 },
+        { type: "subtitle", text: "精算機の画面。「駐車時間　三十一年」。料金の欄に、あなたの名前。", duration: 5 },
+        { type: "objective", text: "モニターを見る" },
+        { type: "heartbeat", bpm: 76 },
+        { type: "flicker", duration: 0.4 },
+      ],
+    },
+    {
+      id: "s1",
+      when: { type: "interact", target: "mon7", label: "モニターを見る", maxDistance: 3 },
+      requires: ["s0"],
+      actions: [
+        { type: "sound", sound: "static", at: { node: "mon7" }, volume: 0.6 },
+        { type: "subtitle", text: "防犯カメラの全階。全ての区画に、車が一台ずつ。どの車の運転席にも、人影。", duration: 5 },
+        { type: "objective", text: "ゲートを見る" },
+        { type: "heartbeat", bpm: 90 },
+        { type: "flicker", duration: 0.4 },
+      ],
+    },
+    {
+      id: "s2",
+      when: { type: "interact", target: "gate3", label: "ゲートを見る", maxDistance: 3 },
+      requires: ["s1"],
+      actions: [
+        { type: "sound", sound: "rumble", at: { node: "gate3" }, volume: 0.6 },
+        { type: "subtitle", text: "ゲートバーが、上がったまま下がらない。外へ出る車の音が、全て、内側へ、入ってくる。", duration: 5 },
+        { type: "objective", text: "鍵箱を見る" },
+        { type: "heartbeat", bpm: 100 },
+        { type: "flicker", duration: 0.4 },
+      ],
+    },
+    {
+      id: "s3",
+      when: { type: "interact", target: "kagi4", label: "鍵箱を見る", maxDistance: 3 },
+      requires: ["s2"],
+      actions: [
+        { type: "sound", sound: "rattle", at: { node: "kagi4" }, volume: 0.6 },
+        { type: "subtitle", text: "鍵箱の全ての鍵に、あなたの車の名札。ひとつだけ、鍵穴に、挿さっている。", duration: 5 },
+        { type: "objective", text: "" },
+        { type: "heartbeat", bpm: 108 },
+        { type: "flicker", duration: 0.4 },
+      ],
+    },
+    {
+      id: "z1",
+      when: { type: "zone", center: [0, 0, 5], radius: 2.0 },
+      requires: ["s0"],
+      actions: [
+        { type: "sound", sound: "whisper", at: "behind", volume: 0.4 },
+        { type: "subtitle", text: "上階から、エンジンの始動音が、次々と、重なっていく。床が、震える。", duration: 5 },
+        { type: "heartbeat", bpm: 104 },
+      ],
+    },
+    {
+      id: "a1",
+      when: { type: "time", at: 110 },
+      actions: [
+        { type: "visible", target: "unten", visible: true },
+        { type: "sound", sound: "footsteps", at: "behind", volume: 0.4 },
+        { type: "subtitle", text: "モニターの死角のゲート前に、車もないのに、運転席に座る姿勢の人影。クラクションに、手を置いている。", duration: 4 },
+        { type: "heartbeat", bpm: 98 },
+      ],
+    },
+    {
+      id: "a1-gone",
+      when: { type: "lookAway", target: "unten", minAngleDeg: 70 },
+      requires: ["a1"],
+      actions: [
+        { type: "visible", target: "unten", visible: false },
+        { type: "sound", sound: "whisper", at: "behind", volume: 0.4 },
+      ],
+    },
+    {
+      id: "b1",
+      when: { type: "time", at: 150 },
+      actions: [
+        { type: "visible", target: "unten2", visible: true },
+        { type: "flicker", duration: 0.5 },
+        { type: "subtitle", text: "ゲートバーが跳ね上がり、フロアの暗がりから、這う影が、四つん這いで、近づく。", duration: 5 },
+        { type: "heartbeat", bpm: 108 },
+      ],
+    },
+    {
+      id: "b1-gone",
+      when: { type: "lookAway", target: "unten2", minAngleDeg: 70 },
+      requires: ["b1"],
+      actions: [
+        { type: "visible", target: "unten2", visible: false },
+        { type: "sound", sound: "thud", at: "behind", volume: 0.5 },
+      ],
+    },
+    {
+      id: "lock",
+      when: { type: "time", at: 172 },
+      actions: [
+        { type: "door", door: "exit-door", state: "lock" },
+        { type: "sound", sound: "slam", at: { node: "exit-door" }, volume: 0.8 },
+        { type: "shake", intensity: 0.05, duration: 1.5 },
+        { type: "lights", group: "pk", on: false },
+        { type: "drone", level: 0.3 },
+        { type: "heartbeat", bpm: 116 },
+        { type: "subtitle", text: "階段の方から、ヘッドライトの光が、近づく。", duration: 5 },
+        { type: "objective", text: "" },
+      ],
+    },
+    {
+      id: "lights",
+      when: { type: "after", trigger: "lock", delay: 3 },
+      actions: [
+        { type: "lights", group: "pk", on: true },
+        { type: "flicker", duration: 0.6 },
+        { type: "visible", target: "unten2", visible: true },
+        { type: "move", target: "unten2", to: [0.0, 0.0, 5.0], duration: 6 },
+      ],
+    },
+    {
+      id: "scare-hit",
+      when: { type: "look", target: "unten2", maxAngleDeg: 20, maxDistance: 14 },
+      requiresAny: ["lock"],
+      unless: SCARES,
+      actions: [
+        { type: "jumpscare", figure: "unten2" },
+      ],
+    },
+    {
+      id: "scare-timeout",
+      when: { type: "time", at: 325 },
+      unless: SCARES,
+      actions: [
+        { type: "jumpscare", figure: "unten2" },
+      ],
+    },
+    ...SCARES.map((id) => ({
+      id: `end-${id}`,
+      when: { type: "after" as const, trigger: id, delay: 2.4 },
+      actions: [
+        {
+          type: "end" as const,
+          title: "立体駐車場の精算機",
+          text: "「駐車時間　三十一年」\n翌朝、立体駐車場の最上階に、持ち主不明の車が、一台、増えた。運転席には、あなたの、上着だけが残っていた。",
+        },
+      ],
+    })),
+  ],
+};
