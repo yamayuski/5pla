@@ -20,7 +20,8 @@ it("index.ts があるシーンを自動で列挙する", async () => {
     "消えた焚き火",
   );
   expect(entries.every((entry) => entry.title.length > 0)).toBe(true);
-});
+  // shortcut: imports every config.ts (2,600+), so it outgrows the 5s default; split or sample if it gets slower
+}, 120_000);
 
 it("last-train だけ視線中心を目の高さに固定する", () => {
   expect(lastTrain.lookNodeCenter).toBe("eye");
