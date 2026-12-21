@@ -1,10 +1,10 @@
 import type { AbstractEngine } from "@babylonjs/core/Engines/abstractEngine";
-import type { HorrorConfig } from "@5pla/horror-kit/types";
 
 /**
  * ホラー候補の起動口。apps/web から `?horror=<slug>` で呼ばれる。
  * 各作品は packages/games/src/horror/<slug>/index.ts で `start` を export するだけで
  * ここに自動登録される（import.meta.glob）ので、作品を足してもこのファイルは変わらない。
+ * 実体はアクセス時に動的 import する。一覧データは ./list（ビルド時に確定）にある。
  */
 export interface HorrorHandle {
 	render(): void;
@@ -17,36 +17,11 @@ interface HorrorModule {
 	): Promise<HorrorHandle>;
 }
 
-interface HorrorConfigModule {
-	config: HorrorConfig;
-}
-
-export interface HorrorEntry {
-	slug: string;
-	title: string;
-}
-
 const modules = import.meta.glob<HorrorModule>("./*/index.ts");
-const configs = import.meta.glob<HorrorConfigModule>("./*/config.ts");
 
-export function listHorrorSlugs(): string[] {
+/** startHorror で起動できる slug。glob のキーだけで、作品の中身は読み込まない */
+export function listStartableHorrorSlugs(): string[] {
 	return Object.keys(modules).map((k) => k.split("/")[1] ?? k);
-}
-
-export async function listHorrorEntries(): Promise<HorrorEntry[]> {
-	const entries = await Promise.all(
-		listHorrorSlugs().map(async (slug): Promise<HorrorEntry> => {
-			const load = configs[`./${slug}/config.ts`];
-			if (!load) {
-				return { slug, title: slug };
-			}
-			const mod = await load();
-			return { slug, title: mod.config.title };
-		}),
-	);
-
-	return entries
-		.sort((a, b) => a.slug.localeCompare(b.slug, "en"));
 }
 
 export async function startHorror(
@@ -56,7 +31,7 @@ export async function startHorror(
 ): Promise<HorrorHandle | null> {
 	const load = modules[`./${slug}/index.ts`];
 	if (!load) {
-		console.warn(`horror "${slug}" not found`, listHorrorSlugs());
+		console.warn(`horror "${slug}" not found`);
 		return null;
 	}
 	const mod = await load();
