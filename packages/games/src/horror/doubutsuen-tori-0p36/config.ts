@@ -1,0 +1,181 @@
+import type { HorrorConfig } from "@5pla/horror-kit/types";
+
+/**
+ * 「動物園の夜間の鳥舎」の演出データ。
+ * interact 連鎖、zone 発火、人影 keeper / keeper2、出口 exit-door。
+ */
+const SCARES = ["scare-hit", "scare-timeout"];
+
+export const config: HorrorConfig = {
+  slug: "doubutsuen-tori-0p36",
+  title: "動物園の夜間の鳥舎",
+  intro: [
+    "夜の動物園の鳥舎。",
+    "遠くで、獣の遠吠え。",
+  ],
+  spawn: { position: [0, 1.6, 0.9], lookAt: [0, 1.3, 5.5] },
+  fog: { color: [0.05, 0.05, 0.045], density: 0.03 },
+  ambient: { intensity: 0.2, color: [0.8, 0.85, 0.9] },
+  flashlight: { enabled: true, intensity: 0.9, angleDeg: 38, range: 14, color: [1, 0.96, 0.88] },
+  walkSpeed: 0.085,
+  droneLevel: 0.05,
+  triggers: [
+    {
+      id: "intro",
+      when: { type: "time", at: 1 },
+      actions: [
+        { type: "sound", sound: "breath", at: "player", volume: 0.3 },
+        { type: "subtitle", text: "夜の動物園。鳥舎を、点検する。", duration: 5 },
+        { type: "objective", text: "大きな鳥籠を見る" },
+      ],
+    },
+    {
+      id: "s0",
+      when: { type: "interact", target: "torikago2", label: "大きな鳥籠を見る", maxDistance: 3 },
+      requires: ["intro"],
+      actions: [
+        { type: "sound", sound: "whisper", at: { node: "torikago2" }, volume: 0.6 },
+        { type: "subtitle", text: "オウムが、あなたの昼間の会話を、そのまま、繰り返している。誰にも、話していない内容まで。", duration: 5 },
+        { type: "objective", text: "餌台を見る" },
+        { type: "heartbeat", bpm: 76 },
+        { type: "flicker", duration: 0.4 },
+      ],
+    },
+    {
+      id: "s1",
+      when: { type: "interact", target: "esadai", label: "餌台を見る", maxDistance: 3 },
+      requires: ["s0"],
+      actions: [
+        { type: "sound", sound: "rattle", at: { node: "esadai" }, volume: 0.6 },
+        { type: "subtitle", text: "餌台の餌が、人の歯の、形。どの鳥も、手を、つけない。", duration: 5 },
+        { type: "objective", text: "飼育日誌を見る" },
+        { type: "heartbeat", bpm: 90 },
+        { type: "flicker", duration: 0.4 },
+      ],
+    },
+    {
+      id: "s2",
+      when: { type: "interact", target: "nisshi3", label: "飼育日誌を見る", maxDistance: 3 },
+      requires: ["s1"],
+      actions: [
+        { type: "sound", sound: "rattle", at: { node: "nisshi3" }, volume: 0.6 },
+        { type: "subtitle", text: "日誌に、飼育員の絵。顔だけ、鳥の頭。「次の担当は、あなた」。", duration: 5 },
+        { type: "objective", text: "止まり木を見る" },
+        { type: "heartbeat", bpm: 100 },
+        { type: "flicker", duration: 0.4 },
+      ],
+    },
+    {
+      id: "s3",
+      when: { type: "interact", target: "tomarigi", label: "止まり木を見る", maxDistance: 3 },
+      requires: ["s2"],
+      actions: [
+        { type: "sound", sound: "creak", at: { node: "tomarigi" }, volume: 0.6 },
+        { type: "subtitle", text: "止まり木の影が、人の腕の形に、伸びる。", duration: 5 },
+        { type: "objective", text: "" },
+        { type: "heartbeat", bpm: 108 },
+        { type: "flicker", duration: 0.4 },
+      ],
+    },
+    {
+      id: "z1",
+      when: { type: "zone", center: [0, 0, 5.5], radius: 2.0 },
+      requires: ["s0"],
+      actions: [
+        { type: "sound", sound: "whisper", at: "behind", volume: 0.4 },
+        { type: "subtitle", text: "鳥たちが、一斉に、鳴き止む。静寂の中、一羽が、人の声で、話し始める。", duration: 5 },
+        { type: "heartbeat", bpm: 104 },
+      ],
+    },
+    {
+      id: "a1",
+      when: { type: "time", at: 110 },
+      actions: [
+        { type: "visible", target: "keeper", visible: true },
+        { type: "sound", sound: "footsteps", at: "behind", volume: 0.4 },
+        { type: "subtitle", text: "止まり木の下に、飼育員。肩に、止まらない鳥を、乗せたまま、同じ言葉を、繰り返している。あなたの、名前。", duration: 4 },
+        { type: "heartbeat", bpm: 98 },
+      ],
+    },
+    {
+      id: "a1-gone",
+      when: { type: "lookAway", target: "keeper", minAngleDeg: 70 },
+      requires: ["a1"],
+      actions: [
+        { type: "visible", target: "keeper", visible: false },
+        { type: "sound", sound: "whisper", at: "behind", volume: 0.4 },
+      ],
+    },
+    {
+      id: "b1",
+      when: { type: "time", at: 150 },
+      actions: [
+        { type: "visible", target: "keeper2", visible: true },
+        { type: "flicker", duration: 0.5 },
+        { type: "subtitle", text: "全ての鳥籠の鳥が、同時に、人の声で叫ぶ。止まり木の影が、巨大な翼となり、あなたを、覆った。", duration: 5 },
+        { type: "heartbeat", bpm: 108 },
+      ],
+    },
+    {
+      id: "b1-gone",
+      when: { type: "lookAway", target: "keeper2", minAngleDeg: 70 },
+      requires: ["b1"],
+      actions: [
+        { type: "visible", target: "keeper2", visible: false },
+        { type: "sound", sound: "thud", at: "behind", volume: 0.5 },
+      ],
+    },
+    {
+      id: "lock",
+      when: { type: "time", at: 172 },
+      actions: [
+        { type: "door", door: "exit-door", state: "lock" },
+        { type: "sound", sound: "slam", at: { node: "exit-door" }, volume: 0.8 },
+        { type: "shake", intensity: 0.05, duration: 1.5 },
+        { type: "lights", group: "dt", on: false },
+        { type: "drone", level: 0.3 },
+        { type: "heartbeat", bpm: 116 },
+        { type: "subtitle", text: "鳥籠の扉が、一つずつ、勝手に、開く。羽音が、満ちる。", duration: 5 },
+        { type: "objective", text: "" },
+      ],
+    },
+    {
+      id: "lights",
+      when: { type: "after", trigger: "lock", delay: 3 },
+      actions: [
+        { type: "lights", group: "dt", on: true },
+        { type: "flicker", duration: 0.6 },
+        { type: "visible", target: "keeper2", visible: true },
+        { type: "move", target: "keeper2", to: [0.0, 0.0, 4.95], duration: 6 },
+      ],
+    },
+    {
+      id: "scare-hit",
+      when: { type: "look", target: "keeper2", maxAngleDeg: 20, maxDistance: 14 },
+      requiresAny: ["lock"],
+      unless: SCARES,
+      actions: [
+        { type: "jumpscare", figure: "keeper2" },
+      ],
+    },
+    {
+      id: "scare-timeout",
+      when: { type: "time", at: 325 },
+      unless: SCARES,
+      actions: [
+        { type: "jumpscare", figure: "keeper2" },
+      ],
+    },
+    ...SCARES.map((id) => ({
+      id: `end-${id}`,
+      when: { type: "after" as const, trigger: id, delay: 2.4 },
+      actions: [
+        {
+          type: "end" as const,
+          title: "動物園の夜間の鳥舎",
+          text: "「みんな、きいてたよ」\n翌朝、鳥舎に新しい展示。「人面鳥」の札の下には、あなたの名前が、記されていた。",
+        },
+      ],
+    })),
+  ],
+};
