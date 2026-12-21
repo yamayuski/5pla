@@ -1,4 +1,4 @@
-import { listHorrorEntries } from "./registry";
+import { listHorrorEntries } from "./list";
 
 function pageUrl(search: string): string {
   const url = new URL(window.location.href);
